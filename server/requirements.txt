@@ -1,0 +1,7 @@
+# SecureChat relay server dependencies (Linux)
+# Python 3.10+ recommended
+#
+# Pin websockets to the 12.x line: the legacy `websockets.serve` /
+# `websockets.server.WebSocketServerProtocol` API used by server.py changed in
+# later major releases (13+).
+websockets>=12.0,<13.0

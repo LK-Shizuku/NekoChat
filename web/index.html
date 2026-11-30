@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NekoChat · 端到端加密聊天</title>
+<style>
+  :root {
+    --bg: #0f1220;
+    --card: #1a1e30;
+    --primary: #5c6bc0;
+    --primary-2: #8e6bd8;
+    --text: #e7e9f2;
+    --muted: #9aa0b5;
+    --border: #2a2f45;
+    --ok: #4cd49a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(1200px 600px at 20% -10%, #232a4d 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  .logo .dot {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    display: grid; place-items: center; font-size: 15px;
+  }
+  .badge {
+    border: 1px solid var(--border); color: var(--muted);
+    padding: 4px 12px; border-radius: 999px; font-size: 12px;
+  }
+  .hero { text-align: center; padding: 64px 0 40px; }
+  .hero h1 {
+    font-size: clamp(30px, 6vw, 52px); line-height: 1.2; margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 30px; font-size: 16px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    color: #fff; font-weight: 700; padding: 15px 34px; border-radius: 12px;
+    font-size: 16px; box-shadow: 0 10px 30px rgba(92, 107, 192, .4);
+    transition: transform .15s ease;
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .meta { margin-top: 18px; color: var(--muted); font-size: 13px; }
+  .meta code {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, monospace;
+  }
+  section { padding: 34px 0; }
+  h2 { font-size: 24px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 14px; }
+  .card .icon { font-size: 22px; margin-bottom: 10px; }
+  .green { color: var(--ok); }
+  .steps { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  .steps ol { padding-left: 20px; }
+  .steps li { margin-bottom: 8px; color: var(--muted); }
+  .steps li strong { color: var(--text); }
+  footer {
+    margin-top: 40px; padding: 30px 0; border-top: 1px solid var(--border);
+    color: var(--muted); text-align: center; font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo"><span class="dot">🐱</span>NekoChat</div>
+    <span class="badge">端到端加密 · 开源自托管</span>
+  </header>
+
+  <div class="hero">
+    <h1>属于你的 <em>端到端加密</em> 聊天软件</h1>
+    <p>
+      单聊、群聊、离线消息，消息全程端到端加密，服务器只转发密文、不存储任何聊天记录。
+      你的隐私，只属于你。
+    </p>
+    <a class="cta" href="NekoChat.apk">⬇ 下载 Android 客户端</a>
+    <div class="meta">
+      客户端连接服务器地址：<code>ws://185.243.42.80:9000</code>
+    </div>
+  </div>
+
+  <section>
+    <h2>核心特性</h2>
+    <div class="grid">
+      <div class="card"><div class="icon">🔐</div><h3>端到端加密</h3><p>X25519 密钥交换 + HKDF-SHA256 + AES-256-GCM，私钥只存本机，服务器无法解密。</p></div>
+      <div class="card"><div class="icon">💬</div><h3>一对一聊天</h3><p>搜索联系人即聊，历史记录仅保存在你自己的设备上。</p></div>
+      <div class="card"><div class="icon">👥</div><h3>群聊</h3><p>拉人建群、转让群主、踢人、解散群，群消息逐成员加密抄送。</p></div>
+      <div class="card"><div class="icon">📴</div><h3>离线消息</h3><p>对方不在线也能发，服务器暂存密文，上线后自动送达并即时删除。</p></div>
+      <div class="card"><div class="icon">🟢</div><h3>在线状态</h3><p>实时查看谁在线，联系人列表自动刷新。</p></div>
+      <div class="card"><div class="icon">🔔</div><h3>消息推送</h3><p>前台服务保活 + 系统通知 + 未读角标，不遗漏任何消息。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>安全说明</h2>
+    <div class="grid">
+      <div class="card"><div class="icon green">✓</div><h3>服务器零明文</h3><p>服务器只接触密文，看不到也存不下你的聊天内容。</p></div>
+      <div class="card"><div class="icon green">✓</div><h3>消息不落盘</h3><p>消息只在转发的瞬间存在，服务器不写任何聊天记录。</p></div>
+      <div class="card"><div class="icon green">✓</div><h3>自托管可控</h3><p>服务器由你自己部署，数据完全掌握在自己手里。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>快速开始</h2>
+    <div class="steps">
+      <ol>
+        <li><strong>下载并安装</strong> Android 客户端（点击上方按钮）。</li>
+        <li>首次打开设置<strong>昵称</strong>，点「连接并注册」。</li>
+        <li>在联系人页<strong>搜索或点击在线用户</strong>，即可开始加密聊天。</li>
+        <li>右上角设置里可修改昵称、服务器地址、创建群聊。</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    NekoChat · 端到端加密聊天 · 服务器仅转发密文，不存储聊天记录<br>
+    <span style="color:#5a6073">© 2026 NekoChat. All rights reserved.</span>
+  </footer>
+
+</div>
+</body>
+</html>
