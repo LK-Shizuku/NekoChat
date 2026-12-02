@@ -8,8 +8,8 @@
 
 ## 下载地址
 
-- 介绍页 / 下载：**https://www.lk-shizuku.top/**
-- 直链 APK：**https://www.lk-shizuku.top/NekoChat.apk**
+- 介绍页 / 下载：**https://www.lk-shizuku.top/chat/**
+- 直链 APK：**https://www.lk-shizuku.top/chat/NekoChat.apk**
 
 ## 功能特性
 
