@@ -10,7 +10,6 @@
 
 - 介绍页 / 下载：**https://www.lk-shizuku.top/**
 - 直链 APK：**https://www.lk-shizuku.top/NekoChat.apk**
-- 服务器连接地址：`ws://185.243.42.80:9000`
 
 ## 功能特性
 
